@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f8fd">
+<meta name="description" content="중학교 과학 수업에서 경험한 활동과 생각을 돌아보는 학생용 설문입니다.">
+<title>과학 수업 돌아보기</title>
+<style>
+  :root {
+    color-scheme: light;
+    --background: #f5f8fd; --white: #fff; --ink: #172b4d; --muted: #506482;
+    --line: #dfe8f4; --blue: #235ed8; --blue-hover: #194dbd; --pale: #eef4ff;
+    --danger: #a1263d; --radius: 22px;
+    font-family: "Pretendard", "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; background: var(--background); color: var(--ink); word-break: keep-all; }
+  h1, h2, h3, p, dl, figure { margin: 0; }
+  a { color: var(--blue); }
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: wait; opacity: .67; }
+  :focus-visible { outline: 3px solid #346ce4; outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  .shell { width: min(1064px, calc(100% - 64px)); margin-inline: auto; }
+  .topbar { background: var(--white); border-bottom: 1px solid var(--line); }
+  .topbar .shell { height: 71px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 17px; font-weight: 750; letter-spacing: -.04em; }
+  .symbol { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; color: var(--blue); background: var(--pale); }
+  .symbol.logo { color: #fff; background: var(--blue); }
+  .symbol.big { width: 52px; height: 52px; border-radius: 16px; font-size: 24px; }
+  .symbol.flask::before { content: "⚗"; font-family: "DejaVu Sans", sans-serif; font-size: 24px; line-height: 1; }
+  .icon { width: 18px; height: 18px; position: relative; display: inline-block; flex: none; }
+  .icon.lock::before { content: ""; position: absolute; top: 3px; left: 5px; width: 8px; height: 7px; border: 1.6px solid currentColor; border-bottom: 0; border-radius: 6px 6px 0 0; }
+  .icon.lock::after { content: ""; position: absolute; top: 8px; left: 3px; width: 12px; height: 9px; border: 1.6px solid currentColor; border-radius: 3px; }
+  .icon.person::before { content: ""; position: absolute; top: 0; left: 5px; width: 8px; height: 8px; border: 1.7px solid currentColor; border-radius: 50%; }
+  .icon.person::after { content: ""; position: absolute; top: 10px; left: 2px; width: 14px; height: 8px; border: 1.7px solid currentColor; border-radius: 8px 8px 3px 3px; }
+  .icon.pencil::before { content: ""; position: absolute; top: 2px; left: 7px; width: 5px; height: 14px; border: 1.6px solid currentColor; border-radius: 2px 2px 3px 3px; transform: rotate(42deg); }
+  .icon.pencil::after { content: ""; position: absolute; top: 5px; left: 10px; width: 4px; border-top: 1.5px solid currentColor; transform: rotate(42deg); }
+  .icon.atom { border: 1.5px solid currentColor; border-radius: 50%; width: 15px; height: 8px; transform: rotate(-35deg); }
+  .icon.atom::after { content: ""; position: absolute; inset: -1.5px; border: 1.5px solid currentColor; border-radius: inherit; transform: rotate(70deg); }
+  .btn { min-height: 48px; padding: 10px 18px; border: 1px solid transparent; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-weight: 700; line-height: 1.35; text-align: center; background: var(--white); color: var(--ink); }
+  a.btn { text-decoration: none; }
+  .btn.primary { background: var(--blue); color: var(--white); box-shadow: 0 3px 7px #245ed824; }
+  .btn.primary:hover { background: var(--blue-hover); }
+  .btn.outline { border-color: #d7e2f1; }
+  .btn.outline:hover, .btn.quiet:hover { background: var(--pale); }
+  .btn.quiet { color: var(--muted); background: transparent; }
+  .btn.small { min-height: 44px; padding: 9px 13px; font-size: 14px; }
+  .btn.danger { color: var(--danger); border-color: #ecd3d9; background: #fff; }
+  .btn.danger:hover { background: #fff1f3; }
+  .btn.block { width: 100%; }
+  .arrow { font-size: 21px; line-height: 1; }
+  main { padding-top: 32px; padding-bottom: 26px; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; min-height: 248px; padding: 33px 40px 30px; display: flex; align-items: center; border-radius: 24px; border: 1px solid #dbe8fc; background: #e9f2ff; }
+  .hero::before { content: ""; position: absolute; z-index: -2; inset: 0 0 0 auto; width: 58%; background: url("data:image/webp;base64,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") right 48% / auto 124% no-repeat; }
+  .hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#e9f2ff 0%,#e9f2ff 41%,#e9f2ff00 70%); }
+  .hero-copy { max-width: 540px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #2559ae; background: #ffffffa8; border: 1px solid #d8e7fd; border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 750; }
+  h1, h2, h3 { letter-spacing: -.055em; line-height: 1.38; }
+  h1 { font-size: clamp(32px, 5vw, 49px); font-weight: 850; }
+  .hero h1 { margin: 12px 0 10px; }
+  .hero p { font-size: 16px; line-height: 1.75; color: #395578; max-width: 520px; }
+  .hero-meta { margin-top: 17px; display: flex; gap: 9px; align-items: center; color: #335483; font-size: 13px; font-weight: 650; }
+  .hero-meta i { width: 4px; height: 4px; background: #6e91c4; border-radius: 50%; }
+  .columns { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 21px; margin-top: 21px; align-items: start; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: 0 4px 15px #163e7310; }
+  .card-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .card-heading h2, .card-heading h3 { font-size: 23px; }
+  .card-heading p { color: var(--muted); margin-top: 3px; font-size: 14px; line-height: 1.55; }
+  .student-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+  .wide { grid-column: 1 / -1; }
+  .field { display: grid; gap: 7px; min-width: 0; }
+  .field > label { font-size: 15px; font-weight: 750; color: #253b5d; }
+  .required { color: #245dce; padding-left: 3px; }
+  input, select, textarea { width: 100%; min-height: 48px; padding: 11px 13px; border-radius: 9px; border: 1px solid #d8e4f2; background: #f9fbfe; color: var(--ink); }
+  input::placeholder, textarea::placeholder { color: #657792; opacity: 1; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #7a9cf0; outline-offset: 1px; background: #fff; }
+  .form-button { margin-top: 20px; min-height: 52px; }
+  .aside { padding: 23px; }
+  .aside .card-heading { margin-bottom: 13px; }
+  .aside .card-heading h2, .aside .card-heading h3 { font-size: 18px; letter-spacing: -.055em; }
+  .aside .symbol { width: 34px; height: 34px; border-radius: 10px; }
+  .aside p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .example { margin-top: 15px; padding: 13px 14px; border-left: 3px solid #88adf3; border-radius: 3px 10px 10px 3px; background: #f0f5ff; }
+  .example strong { color: #275bb4; font-size: 13px; display: block; margin-bottom: 4px; }
+  .example p { color: #365581; }
+  .mode-note { margin-top: 14px; background: #edf3fc; border: 1px solid #dfe9f7; border-radius: 13px; padding: 12px 14px; color: var(--muted); display: flex; align-items: start; gap: 9px; font-size: 13px; line-height: 1.55; }
+  .mode-note b { color: #365e9e; }
+  .mode-note .info { border: 1px solid #6b86aa; border-radius: 50%; width: 16px; height: 16px; flex: none; display: grid; place-items: center; font: 700 11px/1 system-ui; margin-top: 2px; }
+  .mode-note.warning { background: #fff4f5; border-color: #efd6dc; color: var(--danger); }
+  footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 63px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer a { padding: 13px 0; color: var(--muted); }
+  .narrow { max-width: 790px; margin-inline: auto; }
+  .teacher-entry { max-width: 460px; margin: clamp(20px, 7vh, 72px) auto; }
+  .teacher-entry > .symbol { margin-bottom: 13px; }
+  .teacher-entry h1 { font-size: clamp(27px, 4.6vw, 34px); }
+  .progress-card { padding: 18px 22px; margin-bottom: 17px; }
+  .progress-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 11px; color: var(--muted); font-size: 14px; }
+  .progress-head b { color: var(--blue); white-space: nowrap; }
+  .progress { height: 9px; background: #eaf1fc; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; border-radius: 12px; overflow: hidden; }
+  .progress span.on { background: #3775eb; }
+  .question h1 { font-size: clamp(24px, 4.5vw, 34px); margin: 12px 0 10px; }
+  .question .help { background: #f0f5ff; border-radius: 11px; color: #3b5b89; padding: 12px 14px; line-height: 1.6; margin-bottom: 21px; font-size: 15px; }
+  .qfields { display: grid; gap: 17px; }
+  textarea { resize: vertical; min-height: 110px; line-height: 1.65; }
+  .question.single textarea { min-height: 180px; }
+  .q-actions, .row-actions { display: flex; justify-content: space-between; gap: 9px; flex-wrap: wrap; margin-top: 22px; }
+  .q-actions > div { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; border-radius: 100px; background: #edf2f9; color: #436084; font-size: 13px; font-weight: 750; padding: 4px 10px; }
+  .badge.blue { background: #eaf1ff; color: #225ac5; }
+  .error { margin-top: 13px; font-size: 14px; color: var(--danger); font-weight: 650; line-height: 1.55; overflow-wrap: anywhere; }
+  .status { margin-top: 13px; font-size: 14px; color: #2559ae; font-weight: 650; line-height: 1.55; }
+  .page-heading { margin-bottom: 19px; }
+  .page-heading h1 { font-size: clamp(27px, 4.6vw, 39px); }
+  .page-heading p, .details p, .done p { margin-top: 8px; color: var(--muted); line-height: 1.72; }
+  .preview-grid { display: grid; gap: 11px; }
+  .preview-item { background: #f9fbff; border: 1px solid var(--line); padding: 16px; border-radius: 12px; }
+  .preview-title { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+  .preview-title h2, .preview-title h3 { font-size: 17px; line-height: 1.55; margin: 4px 0; }
+  .preview-item p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .answers { display: grid; gap: 10px; margin-top: 8px; }
+  .answers dt { color: #42618c; font-size: 13px; font-weight: 700; }
+  .answers dd { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
+  .mini-edit { white-space: nowrap; }
+  .done { text-align: center; padding-block: 42px; }
+  .done h1 { margin-top: 12px; }
+  .done p { max-width: 550px; margin-inline: auto; }
+  .edit-code { margin: 21px auto 0; max-width: 410px; background: var(--pale); padding: 16px 18px; border-radius: 12px; }
+  .edit-code code { display: block; margin-top: 7px; font-size: 21px; font-weight: 700; letter-spacing: .06em; overflow-wrap: anywhere; user-select: all; }
+  .edit-code p { font-size: 13px; }
+  dialog { width: min(475px, calc(100% - 30px)); max-height: calc(100dvh - 32px); border: 1px solid var(--line); border-radius: 20px; padding: 25px; color: var(--ink); background: #fff; box-shadow: 0 14px 48px #112e6140; }
+  dialog::backdrop { background: #12274c62; }
+  dialog.large { width: min(710px, calc(100% - 30px)); }
+  .dialog-heading { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 12px; }
+  .dialog-heading h2 { margin-top: 4px; font-size: 23px; }
+  dialog .hint { font-size: 14px; color: var(--muted); margin-bottom: 17px; line-height: 1.65; }
+  .stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 16px 0; }
+  .stat { border: 1px solid var(--line); background: #f6f9ff; border-radius: 12px; padding: 13px; color: var(--muted); font-size: 14px; }
+  .stat b { display: block; color: var(--ink); font-size: 24px; }
+  .admin-filters { margin-top: 10px; padding: 0 14px; background: #f9fbff; border: 1px solid var(--line); border-radius: 13px; }
+  .admin-filter-row { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: start; gap: 9px; padding: 11px 0; }
+  .admin-filter-row + .admin-filter-row { border-top: 1px solid var(--line); }
+  .filter-label { padding-top: 12px; font-size: 14px; font-weight: 750; color: #365581; }
+  .group-list { display: flex; flex-wrap: wrap; gap: 7px; }
+  .group-list button[aria-pressed="true"] { color: var(--blue-hover); background: #e9f1ff; border-color: #759aef; }
+  .filter-count { color: var(--muted); background: #edf3fc; padding: 2px 6px; border-radius: 999px; font-size: 12px; }
+  .group-list button[aria-pressed="true"] .filter-count { color: var(--blue-hover); background: #dce9ff; }
+  .admin-list-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0 10px; }
+  .admin .admin-list-heading h2 { margin: 0; }
+  .classroom-list { display: grid; gap: 13px; }
+  .classroom-table { min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .classroom-heading { display: flex; align-items: center; gap: 9px; padding: 10px 14px; background: #f6f9ff; border-bottom: 1px solid var(--line); }
+  .classroom-heading h3 { font-size: 16px; }
+  .classroom-table th, .classroom-table td { padding-inline: 14px; }
+  .classroom-table tr:last-child td { border-bottom: 0; }
+  .admin-empty { border: 1px solid var(--line); border-radius: 12px; color: var(--muted); padding: 16px; font-size: 14px; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; text-align: left; border-collapse: collapse; font-size: 14px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 9px; white-space: nowrap; }
+  th { color: var(--muted); }
+  .admin .q-actions { margin-block: 12px 17px; }
+  .admin h2 { font-size: 19px; margin: 17px 0 8px; }
+  .admin .reset-area { margin-top: 20px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 850px) {
+    .shell { width: calc(100% - 40px); }
+    .columns { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 14px; }
+    .card { padding: 22px; }
+    .hero { padding-inline: 27px; }
+    .hero-copy { max-width: 440px; }
+    .hero p { max-width: 410px; }
+  }
+  @media (max-width: 650px) {
+    .shell { width: calc(100% - 28px); }
+    .topbar .shell { height: 62px; }
+    .brand { gap: 7px; font-size: 15px; }
+    .symbol.logo { width: 33px; height: 33px; }
+    .topbar .btn { padding: 8px 9px; font-size: 12px; gap: 4px; }
+    main { padding-top: 17px; }
+    .hero { padding: 22px 20px; min-height: 226px; border-radius: 18px; }
+    .hero::before { width: 63%; opacity: .57; }
+    .hero::after { background: linear-gradient(90deg,#e9f2ff 0%,#e9f2ff 22%,#e9f2ffd9 57%,#e9f2ff12 100%); }
+    .hero p { max-width: 350px; font-size: 14px; }
+    .wide-break { display: none; }
+    .columns { grid-template-columns: minmax(0,1fr); gap: 13px; margin-top: 13px; }
+    .card { padding: 17px; border-radius: 16px; }
+    .student-fields { gap: 10px; }
+    .card-heading { margin-bottom: 17px; }
+    input, select, textarea { padding-inline: 10px; }
+    .btn { padding-inline: 13px; }
+    .preview-item { padding: 12px; }
+    .done { padding-block: 31px; }
+    .progress-card { padding: 14px; }
+    .admin-filters { padding-inline: 9px; }
+    .admin-filter-row { grid-template-columns: 30px minmax(0, 1fr); gap: 5px; }
+    .group-list .btn { padding-inline: 9px; gap: 4px; }
+    .classroom-table th, .classroom-table td { padding-inline: 8px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell">
+    <div class="brand"><span class="symbol logo flask" aria-hidden="true"></span>과학 수업 돌아보기</div>
+    <a class="btn small outline" id="teacher-link" href="?view=teacher"><span class="icon lock" aria-hidden="true"></span> 교사용 관리자</a>
+    <a class="btn small outline" id="student-link" href="?view=student" hidden>학생 설문 열기 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main class="shell" id="app"></main>
+<footer class="shell"><span>중학교 과학 · 수업 성찰 설문</span><a href="science-reflection.zip" download id="source-link" hidden>소스 코드 및 설치 안내 ↓</a></footer>
+
+<template id="home-template">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="icon atom" aria-hidden="true"></span> 과학 수업 성찰 설문</span>
+      <h1 id="home-title" tabindex="-1">과학 수업 돌아보기</h1>
+      <p>이번 과학 수업에서 내가 경험한 활동, 흥미롭게 느낀 점,<br class="wide-break"> 노력한 과정, 새롭게 알게 된 점을 돌아봅시다.</p>
+      <div class="hero-meta"><span>질문 10개</span><i aria-hidden="true"></i><span>필수 3개 · 선택 7개</span></div>
+    </div>
+  </section>
+  <div class="columns">
+    <section class="card" aria-labelledby="student-title">
+      <div class="card-heading">
+        <span class="symbol" aria-hidden="true"><span class="icon person"></span></span>
+        <div><h2 id="student-title">학생 정보</h2><p>학년, 반, 번호, 이름을 입력하고 시작하세요.</p></div>
+      </div>
+      <form id="student-form">
+        <div class="student-fields">
+          <div class="field"><label for="grade">학년<span class="required" aria-hidden="true">*</span></label><select id="grade" name="grade" required><option value="">선택</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select></div>
+          <div class="field"><label for="classroom">반<span class="required" aria-hidden="true">*</span></label><input id="classroom" name="classroom" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="예  2" required></div>
+          <div class="field"><label for="number">번호<span class="required" aria-hidden="true">*</span></label><input id="number" name="number" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="예  15" required></div>
+          <div class="field wide"><label for="name">이름<span class="required" aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="off" maxlength="40" placeholder="이름을 입력하세요" required></div>
+        </div>
+        <p class="error" hidden role="alert"></p>
+        <button type="submit" class="btn primary block form-button">나의 과학 수업 돌아보기 시작 <span class="arrow" aria-hidden="true">→</span></button>
+      </form>
+    </section>
+    <aside>
+      <div class="card aside">
+        <div class="card-heading"><span class="symbol" aria-hidden="true"><span class="icon pencil"></span></span><h2>이렇게 작성해 보세요</h2></div>
+        <p>기억나는 수업 장면을 한 가지 떠올려 보세요. 그때 내가 한 행동과 관찰한 것을 함께 적으면 경험이 더 잘 드러나요.</p>
+        <div class="example"><strong>답변 예시</strong><p>현미경의 초점을 여러 번 조절하면서 양파 표피 세포의 모양을 관찰하고, 보이는 모습을 그림으로 기록했어요.</p></div>
+      </div>
+      <div id="mode-note" class="mode-note" hidden></div>
+    </aside>
+  </div>
+</template>
+
+<dialog id="resume-dialog" aria-labelledby="resume-title">
+  <div class="dialog-heading"><h2 id="resume-title">이미 제출한 답변이 있어요</h2><button type="button" class="btn small quiet" data-close>닫기</button></div>
+  <p class="hint">작성 완료 화면에서 받은 수정 코드를 입력하면 답변을 불러와 고칠 수 있어요. 코드가 기억나지 않으면 선생님께 요청하세요.</p>
+  <form id="resume-form">
+    <div class="field"><label for="resume-code">수정 코드</label><input id="resume-code" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" required></div>
+    <p class="error" role="alert" hidden></p>
+    <button class="btn primary block form-button" type="submit">기존 답변 수정하기</button>
+  </form>
+</dialog>
+
+<template id="teacher-template">
+  <section class="card teacher-entry" aria-labelledby="login-title">
+    <span class="symbol big" aria-hidden="true"><span class="icon lock"></span></span>
+    <div class="page-heading">
+      <h1 id="login-title" tabindex="-1">교사용 관리자</h1>
+      <p>관리자 비밀번호를 입력해 제출 현황과 답변을 확인하세요.</p>
+    </div>
+    <form id="login-form">
+      <div class="field"><label for="admin-password">관리자 비밀번호</label><input type="password" id="admin-password" autocomplete="current-password" maxlength="128" required></div>
+      <p class="error" role="alert" hidden></p>
+      <button class="btn primary block form-button" type="submit">관리자 화면 열기</button>
+    </form>
+    <div class="mode-note" id="teacher-demo-note" hidden>
+      <span class="info" aria-hidden="true">i</span>
+      <div><b>체험 모드</b> · 비밀번호는 <code>science-demo</code>입니다. 이 브라우저에서 제출한 체험 답변을 볼 수 있습니다.</div>
+    </div>
+  </section>
+</template>
+
+<dialog id="detail-dialog" class="large" aria-labelledby="detail-title">
+  <div class="dialog-heading"><h2 id="detail-title">학생 답변</h2><button type="button" class="btn small quiet" data-close>닫기</button></div>
+  <div id="detail-body" class="details"></div>
+</dialog>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title">
+  <div class="dialog-heading"><h2 id="confirm-title"></h2></div>
+  <p id="confirm-message" class="hint"></p>
+  <form method="dialog" class="row-actions">
+    <button class="btn outline" value="cancel" autofocus>취소</button>
+    <button class="btn danger" id="confirm-action" value="confirm"></button>
+  </form>
+</dialog>
+<script>
+"use strict";
+
+/* 배포한 Apps Script의 /exec 주소를 넣으세요. 빈 값은 기기 내 체험 모드입니다. */
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbycpvzcg2WTplGgMtjm-yW74SarSFmGMzotmKYp7fpwQWsz4AXmhhUsJvAXThGyNglk/exec";
+const DEMO_ADMIN_PASSWORD = "science-demo";
+const MAX_ANSWER = 2000;
+const DRAFT_KEY = "science-reflection-draft-v1";
+const DEMO_KEY = "science-reflection-demo-v1";
+const DEMO_MODE = APPS_SCRIPT_URL.trim() === "";
+// 하나의 HTML 파일에서 주소의 view 값으로 학생용과 교사용 화면을 엽니다.
+const pageUrl = new URL(location.href);
+const isTeacherView = pageUrl.searchParams.get("view") === "teacher";
+const classAccessCode = new URLSearchParams(pageUrl.hash.slice(1)).get("class") || "";
+
+/* 질문의 문구, 안내, 필드 순서를 여기에서 수정합니다. 저장 키 변경은 Code.gs에도 반영합니다. */
+const QUESTIONS = [
+  {
+    title: "가장 기억에 남는 과학 수업이나 활동은 무엇인가요?", required: true,
+    help: "실험, 탐구 활동, 시뮬레이션, 영상, 특정 개념을 배운 수업 등 무엇이든 좋아요.",
+    fields: [["memorable", "기억에 남는 수업 또는 활동"], ["memorableReason", "그 이유"]]
+  },
+  {
+    title: "과학 수업 중 가장 흥미롭거나 재미있었던 내용은 무엇인가요?", required: true,
+    help: "무엇이 신기했는지, 왜 흥미로웠는지, 어떤 점을 새롭게 알게 되었는지 적어 보세요.",
+    fields: [["interest", "흥미로웠던 내용"], ["interestReason", "흥미를 느낀 이유 또는 새롭게 알게 된 점"]]
+  },
+  {
+    title: "과학 수업에서 적극적으로 참여하거나 노력했던 경험이 있나요?", required: true,
+    help: "실험 준비와 수행, 질문, 발표, 문제 해결, 모둠 활동에서 실제로 내가 한 행동을 떠올려 보세요.",
+    fields: [["participation", "내가 했던 활동"], ["effort", "그 과정에서 노력한 점"]]
+  },
+  {
+    title: "수업 중 궁금증을 갖거나 스스로 질문했던 내용이 있나요?",
+    help: "왜 그런 결과가 나왔는지 궁금했던 순간이나 책, 영상, 실험으로 찾아본 내용이 있나요?",
+    fields: [["curiosity", "궁금했던 점"], ["inquiry", "그 궁금증에 대해 생각하거나 알아본 내용"]]
+  },
+  {
+    title: "처음에는 어려웠지만 이해하게 되었거나 문제를 해결했던 경험이 있나요?",
+    help: "처음 막힌 부분과 그 뒤에 시도한 방법을 순서대로 떠올려 보세요.",
+    fields: [["difficulty", "어려웠던 점"], ["solution", "해결하기 위해 했던 노력"], ["learning", "그 결과 알게 된 점"]]
+  },
+  {
+    title: "과학 수업 내용이 일상생활이나 다른 분야와 연결된 경험이 있나요?",
+    help: "집, 학교, 취미 생활이나 다른 과목에서 수업 내용과 연결된 장면을 떠올려 보세요.",
+    fields: [["application", "수업 내용과 연결된 실제 사례"], ["applicationThought", "이에 대해 생각한 점"]]
+  },
+  {
+    title: "모둠 활동이나 친구들과 함께하는 활동에서 내가 기여한 점은 무엇인가요?",
+    help: "친구에게 설명한 내용, 제안한 의견, 맡은 역할, 다룬 실험 도구처럼 내가 한 일을 구체적으로 적어 보세요.",
+    fields: [["contribution", "내가 기여한 구체적인 행동"]]
+  },
+  {
+    title: "과학 수업을 통해 성장하거나 달라진 점은 무엇인가요?",
+    help: "과학에 대한 관심, 생각하는 방식, 탐구나 문제 해결 방법, 수업 참여 태도에서 달라진 점이 있나요?",
+    fields: [["growth", "나의 변화 또는 성장"]]
+  },
+  {
+    title: "앞으로 더 알아보거나 탐구해 보고 싶은 과학 주제가 있나요?",
+    help: "어떤 계기로 관심을 갖게 되었는지 함께 적어 보세요.",
+    fields: [["future", "관심 주제"], ["futureReason", "관심을 갖게 된 이유"]]
+  },
+  {
+    title: "선생님께 꼭 알려주고 싶은 과학 수업 관련 경험이 있다면 자유롭게 작성해 주세요.",
+    fields: [["message", "자유롭게 적어 주세요"]]
+  }
+];
+
+/* 내보내기 순서입니다. 6번 질문의 두 답변은 17번째 CSV 셀에 함께 담습니다. */
+const CSV_COLUMNS = [
+  ["제출일시", "submittedAt"], ["학년", "grade"], ["반", "classroom"], ["번호", "number"], ["이름", "name"],
+  ["기억에 남는 수업 또는 활동", "memorable"], ["기억에 남는 이유", "memorableReason"],
+  ["흥미로웠던 내용", "interest"], ["흥미를 느낀 이유", "interestReason"],
+  ["적극적으로 참여한 활동", "participation"], ["노력한 점", "effort"],
+  ["궁금했던 점", "curiosity"], ["궁금증에 대한 생각 또는 탐구", "inquiry"],
+  ["어려웠던 점", "difficulty"], ["해결하기 위한 노력", "solution"], ["해결 후 알게 된 점", "learning"],
+  ["일상생활과 연결한 경험", "application"], ["모둠 활동에서 기여한 점", "contribution"],
+  ["성장 또는 변화", "growth"], ["더 탐구하고 싶은 주제", "future"],
+  ["탐구 주제에 관심을 갖게 된 이유", "futureReason"], ["자유 의견", "message"]
+];
+
+const $ = (selector, parent = document) => parent.querySelector(selector);
+const app = $("#app");
+const resumeDialog = $("#resume-dialog");
+const detailDialog = $("#detail-dialog");
+let adminToken = "";
+let demoToken = "";
+let adminRows = [];
+const adminFilter = { grade: "", classroom: "" };
+let busy = false;
+let draft = isTeacherView ? null : readDraft();
+
+function blankDraft(student = { grade: "", classroom: "", number: "", name: "" }) {
+  return { student, answers: {}, step: -1, code: "", revision: 0, pending: null };
+}
+
+function readDraft() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null");
+    if (saved && saved.student && saved.answers && Number.isInteger(saved.step)
+      && saved.step >= -1 && saved.step <= QUESTIONS.length) return saved;
+  } catch { /* 저장소 권한이 없어도 현재 페이지에서 작성할 수 있습니다. */ }
+  return blankDraft();
+}
+
+function saveDraft() {
+  try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch { /* 탭 메모리를 계속 사용합니다. */ }
+}
+
+function clearDraft() {
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* 제출은 이미 완료되었습니다. */ }
+}
+
+function node(tag, className = "", text = "") {
+  const item = document.createElement(tag);
+  if (className) item.className = className;
+  if (text) item.textContent = text;
+  return item;
+}
+
+function button(text, style, handler) {
+  const item = node("button", "btn " + style, text);
+  item.type = "button";
+  item.addEventListener("click", handler);
+  return item;
+}
+
+function joinStudent(student) {
+  return student.grade + "학년 " + student.classroom + "반 " + student.number + "번 · " + student.name;
+}
+
+function studentKey(student) {
+  return [student.grade, student.classroom, student.number].join("-");
+}
+
+function normalCode(value) {
+  return String(value ?? "").trim().replace(/-/g, "").toUpperCase();
+}
+
+function generateEditCode() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(12));
+  return Array.from(bytes, value => alphabet[value % alphabet.length]).join("");
+}
+
+function formatCode(code) {
+  return normalCode(code).match(/.{1,4}/g).join("-");
+}
+
+function seoulTimestamp(date = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  }).formatToParts(date).map(part => [part.type, part.value]));
+  return [parts.year, parts.month, parts.day].join("-") + " " + [parts.hour, parts.minute, parts.second].join(":");
+}
+
+function serviceError(message, code = "") {
+  return Object.assign(new Error(message), { code });
+}
+
+/* 브라우저 데모와 공용 Sheets API는 동일한 요청과 응답 구조를 사용합니다. */
+async function api(action, payload = {}) {
+  if (DEMO_MODE) return demoApi(action, payload);
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[-\w]+\/exec$/.test(APPS_SCRIPT_URL.trim())) {
+    throw serviceError("Google Apps Script의 배포 주소(/exec)를 확인해 주세요.");
+  }
+  let result;
+  try {
+    // 단순 요청을 사용해 Apps Script ContentService의 리디렉션을 따라갑니다.
+    const response = await fetch(APPS_SCRIPT_URL.trim(), {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      credentials: "omit", cache: "no-store", redirect: "follow",
+      body: JSON.stringify({ ...payload, action, classAccessCode }),
+      signal: AbortSignal.timeout(25000)
+    });
+    if (!response.ok) throw new Error("http");
+    result = await response.json();
+  } catch {
+    throw serviceError("저장 서버에 연결하지 못했어요. 인터넷 연결과 선생님이 공유한 주소를 확인한 뒤 다시 시도해 주세요.");
+  }
+  if (!result.ok) throw serviceError(result.message || "요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.", result.code);
+  return result.data;
+}
+
+function readDemo() {
+  try { return JSON.parse(localStorage.getItem(DEMO_KEY) || "{}"); }
+  catch { throw serviceError("이 브라우저에서 체험 데이터를 읽을 수 없어요. 브라우저의 사이트 저장 설정을 확인해 주세요."); }
+}
+
+function writeDemo(rows) {
+  try { localStorage.setItem(DEMO_KEY, JSON.stringify(rows)); }
+  catch { throw serviceError("이 브라우저에 체험 데이터를 저장할 수 없어요. 브라우저의 저장 설정을 확인해 주세요."); }
+}
+
+function demoApi(action, payload) {
+  const rows = readDemo();
+  const key = payload.student ? studentKey(payload.student) : payload.key;
+  const existing = rows[key];
+  if (action === "check") return { exists: !!existing };
+  if (action === "load") {
+    if (!existing || existing.code !== normalCode(payload.code)) throw serviceError("수정 코드가 맞는지 확인해 주세요.", "EDIT_CODE");
+    return existing.record;
+  }
+  if (action === "submit") {
+    const code = normalCode(payload.code);
+    if (existing && existing.code !== code) throw serviceError("이미 제출한 학생 정보예요. 처음 화면에서 수정 코드로 답변을 열어 주세요.", "EDIT_CODE");
+    if (existing && existing.requestId === payload.requestId) return existing.record;
+    if ((existing?.record.revision || 0) !== payload.revision) throw serviceError("다른 곳에서 답변이 변경됐어요. 처음 화면에서 답변을 다시 열어 주세요.", "CONFLICT");
+    const record = { student: payload.student, answers: payload.answers, submittedAt: seoulTimestamp(), revision: payload.revision + 1 };
+    rows[key] = { record, code, requestId: payload.requestId };
+    writeDemo(rows);
+    return record;
+  }
+  if (action === "adminLogin") {
+    if (payload.password !== DEMO_ADMIN_PASSWORD) throw serviceError("비밀번호가 맞는지 확인해 주세요.");
+    demoToken = generateEditCode();
+    return { token: demoToken };
+  }
+  if (!demoToken || payload.token !== demoToken) throw serviceError("관리자 화면에 다시 로그인해 주세요.", "ADMIN_SESSION");
+  if (action === "adminList") return Object.values(rows).map(({ record }) => ({ student: record.student, submittedAt: record.submittedAt }));
+  if (action === "adminExport") return Object.values(rows).map(row => row.record);
+  if (action === "adminDetail" && existing) return existing.record;
+  if (action === "adminReset") { writeDemo({}); return {}; }
+  if (action === "adminRotate" && existing) {
+    const code = generateEditCode();
+    rows[key] = { ...existing, code, record: { ...existing.record, revision: existing.record.revision + 1 }, requestId: "" };
+    writeDemo(rows);
+    return { code };
+  }
+  throw serviceError("해당 답변을 찾지 못했어요. 목록을 새로고침해 주세요.");
+}
+
+function showError(place, error) {
+  place.textContent = error ? error.message : "";
+  place.hidden = !error;
+}
+
+async function whileBusy(trigger, errorArea, operation) {
+  if (busy) return;
+  busy = true;
+  trigger.disabled = true;
+  if (errorArea) showError(errorArea);
+  try { await operation(); }
+  catch (error) {
+    if (errorArea) showError(errorArea, error);
+    if (error.code === "ADMIN_SESSION") {
+      adminToken = "";
+      adminRows = [];
+      if (detailDialog.open) detailDialog.close();
+      renderTeacherLogin(error.message);
+    }
+  } finally {
+    busy = false;
+    trigger.disabled = false;
+  }
+}
+
+function showView(content, focus = true) {
+  app.replaceChildren(content);
+  if (focus) {
+    const heading = $("h1", app);
+    if (heading) heading.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+function renderHome(focus = true) {
+  showView($("#home-template").content.cloneNode(true), focus);
+  const form = $("#student-form");
+  for (const field of ["grade", "classroom", "number", "name"]) form.elements[field].value = draft.student[field] || "";
+  if (DEMO_MODE) {
+    const note = $("#mode-note");
+    note.hidden = false;
+    note.innerHTML = '<span class="info" aria-hidden="true">i</span><div><b>체험 모드</b> · 이 브라우저에만 저장돼요. 여러 기기에서 모으려면 Google Sheets를 연결하세요. 체험할 때는 가상의 학생 정보를 사용하세요.</div>';
+  }
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const trigger = $('button[type="submit"]', form);
+    whileBusy(trigger, $(".error", form), async () => {
+      const fields = new FormData(form);
+      const student = {
+        grade: String(fields.get("grade")),
+        classroom: String(Number(fields.get("classroom"))),
+        number: String(Number(fields.get("number"))),
+        name: String(fields.get("name")).trim().normalize("NFC")
+      };
+      const invalid = !student.name ? "name" : Number(student.classroom) < 1 ? "classroom" : Number(student.number) < 1 ? "number" : "";
+      if (invalid) {
+        form.elements[invalid].focus();
+        throw serviceError(invalid === "name" ? "이름을 입력해 주세요." : "반과 번호는 1 이상으로 입력해 주세요.");
+      }
+      const result = await api("check", { student });
+      if (studentKey(draft.student) !== studentKey(student)) draft = blankDraft(student);
+      draft.student = student;
+      saveDraft();
+      if (result.exists) {
+        const resumeForm = $("#resume-form");
+        resumeForm.reset();
+        $("#resume-code").value = draft.code ? formatCode(draft.code) : "";
+        showError($(".error", resumeForm));
+        resumeDialog.showModal();
+      } else {
+        // 기존 행이 교사에 의해 삭제된 경우 새 제출로 시작합니다.
+        if (draft.revision > 0) { draft.revision = 0; draft.code = ""; draft.pending = null; }
+        goTo(0);
+      }
+    });
+  });
+}
+
+$("#resume-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  whileBusy($('button[type="submit"]', form), $(".error", form), async () => {
+    const code = normalCode($("#resume-code").value);
+    if (!/^[A-HJ-NP-Z2-9]{12}$/.test(code)) throw serviceError("수정 코드 12자리를 확인해 주세요.");
+    const record = await api("load", { student: draft.student, code });
+    if (draft.code !== code || draft.revision !== record.revision) draft.answers = record.answers;
+    draft.student = record.student;
+    draft.code = code;
+    draft.revision = record.revision;
+    draft.pending = null;
+    resumeDialog.close();
+    goTo(0);
+  });
+});
+
+function goTo(step, fromReview = false) {
+  draft.step = step;
+  saveDraft();
+  if (step === -1) renderHome();
+  else if (step === QUESTIONS.length) renderReview();
+  else renderQuestion(step, fromReview);
+}
+
+function renderQuestion(index, fromReview) {
+  const question = QUESTIONS[index];
+  const screen = node("div", "narrow");
+  const progress = node("section", "card progress-card");
+  progress.innerHTML = '<div class="progress-head"><span>작성 진행률</span><b></b></div><div class="progress" role="progressbar" aria-label="현재 질문 위치"></div>';
+  $("b", progress).textContent = (index + 1) + " / " + QUESTIONS.length;
+  const bar = $(".progress", progress);
+  bar.style.gridTemplateColumns = "repeat(" + QUESTIONS.length + ", 1fr)";
+  bar.setAttribute("aria-valuemin", "0");
+  bar.setAttribute("aria-valuemax", QUESTIONS.length);
+  bar.setAttribute("aria-valuenow", index + 1);
+  QUESTIONS.forEach((_, n) => bar.append(node("span", n <= index ? "on" : "")));
+  screen.append(progress);
+
+  const card = node("section", "card question" + (question.fields.length === 1 ? " single" : ""));
+  card.append(node("span", "badge" + (question.required ? " blue" : ""), question.required ? "필수 질문" : "선택 질문"));
+  const heading = node("h1", "", question.title);
+  heading.tabIndex = -1;
+  card.append(heading);
+  if (question.help) card.append(node("p", "help", question.help));
+  const form = node("form");
+  const fields = node("div", "qfields");
+  question.fields.forEach(([key, title]) => {
+    const div = node("div", "field");
+    const label = node("label", "", title);
+    label.htmlFor = "answer-" + key;
+    if (question.required) {
+      const mark = node("span", "required", "*");
+      mark.setAttribute("aria-hidden", "true");
+      label.append(mark);
+    }
+    const input = node("textarea");
+    input.id = label.htmlFor;
+    input.name = key;
+    input.required = !!question.required;
+    input.maxLength = MAX_ANSWER;
+    input.placeholder = "나의 경험을 적어 주세요";
+    input.value = draft.answers[key] || "";
+    input.addEventListener("input", () => {
+      if (draft.answers[key] !== input.value) draft.pending = null;
+      draft.answers[key] = input.value;
+      input.setCustomValidity("");
+      saveDraft();
+    });
+    div.append(label, input);
+    fields.append(div);
+  });
+  const actions = node("div", "q-actions");
+  const right = node("div");
+  actions.append(button(fromReview ? "← 미리보기" : "← 이전", "outline", () => goTo(fromReview ? QUESTIONS.length : index - 1)));
+  const nextStep = fromReview ? QUESTIONS.length : index + 1;
+  if (!question.required) right.append(button("건너뛰기", "quiet", () => goTo(nextStep)));
+  const next = node("button", "btn primary", fromReview ? "수정 확인 →" : index === QUESTIONS.length - 1 ? "답변 미리보기 →" : "다음 →");
+  next.type = "submit";
+  right.append(next);
+  actions.append(right);
+  form.append(fields, actions);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const empty = question.required && [...fields.querySelectorAll("textarea")].find(item => !item.value.trim());
+    if (empty) {
+      empty.setCustomValidity("이 항목에 답변을 적어 주세요.");
+      empty.reportValidity();
+      return;
+    }
+    goTo(nextStep);
+  });
+  card.append(form);
+  screen.append(card);
+  showView(screen);
+}
+
+function answerCards(answers, editable) {
+  const list = node("div", "preview-grid");
+  QUESTIONS.forEach((question, index) => {
+    const item = node("section", "preview-item");
+    const row = node("div", "preview-title");
+    row.append(node(editable ? "h2" : "h3", "", (index + 1) + ". " + question.title));
+    if (editable) {
+      const edit = button("수정", "small outline mini-edit", () => { if (!busy) goTo(index, true); });
+      edit.setAttribute("aria-label", (index + 1) + "번 답변 수정");
+      row.append(edit);
+    }
+    item.append(row);
+    const filled = question.fields.filter(([key]) => (answers[key] || "").trim());
+    if (filled.length) {
+      const dl = node("dl", "answers");
+      filled.forEach(([key, label]) => {
+        const pair = node("div");
+        pair.append(node("dt", "", label), node("dd", "", answers[key].trim()));
+        dl.append(pair);
+      });
+      item.append(dl);
+    } else item.append(node("p", "", "작성한 답변이 없어요."));
+    list.append(item);
+  });
+  return list;
+}
+
+function heading(title, description) {
+  const header = node("div", "page-heading");
+  const h1 = node("h1", "", title);
+  h1.tabIndex = -1;
+  header.append(h1);
+  if (description) header.append(node("p", "", description));
+  return header;
+}
+
+function renderReview() {
+  const card = node("div", "card narrow");
+  const title = heading("답변 미리보기", "제출하기 전에 작성한 내용을 확인하고 필요한 부분을 수정하세요.");
+  title.append(node("p", "", joinStudent(draft.student)));
+  const errorArea = node("p", "error");
+  errorArea.setAttribute("role", "alert");
+  errorArea.hidden = true;
+  const restart = button("학생 정보 화면으로", "small outline", () => {
+    if (!busy) goTo(-1);
+  });
+  restart.style.marginTop = "12px";
+  restart.hidden = true;
+  const actions = node("div", "q-actions");
+  const submit = button("최종 제출", "primary", () => whileBusy(submit, errorArea, async () => {
+    const missing = QUESTIONS.findIndex(question => question.required && question.fields.some(([key]) => !(draft.answers[key] || "").trim()));
+    if (missing >= 0) { goTo(missing, true); return; }
+    if (!draft.code) draft.code = generateEditCode();
+    if (!draft.pending) draft.pending = generateEditCode();
+    saveDraft();
+    const answers = Object.fromEntries(QUESTIONS.flatMap(question => question.fields.map(([key]) => [key, (draft.answers[key] || "").trim()])));
+    const record = await api("submit", {
+      student: draft.student, answers, code: draft.code, revision: draft.revision, requestId: draft.pending
+    }).catch(error => {
+      if (["EDIT_CODE", "CONFLICT"].includes(error.code)) restart.hidden = false;
+      throw error;
+    });
+    const code = draft.code;
+    clearDraft();
+    draft = blankDraft();
+    renderDone(record, code);
+  }));
+  actions.append(button("← 이전", "outline", () => {
+    if (!busy) goTo(QUESTIONS.length - 1);
+  }), submit);
+  // 저장 오류는 현재 미리보기에 그대로 표시합니다.
+  card.append(title, answerCards(draft.answers, true), errorArea, restart, actions);
+  showView(card);
+}
+
+function renderDone(record, code) {
+  const card = node("section", "card narrow done");
+  const mark = node("span", "symbol big", "✓");
+  mark.setAttribute("aria-hidden", "true");
+  const title = heading("작성 완료!", "이번 과학 수업에서 내가 경험한 활동과 생각을 돌아보았습니다. 구체적으로 작성한 여러분의 경험은 앞으로의 과학 수업을 더욱 의미 있게 만드는 데 도움이 됩니다.");
+  const codeBox = node("div", "edit-code");
+  codeBox.append(node("strong", "", "나의 수정 코드"), node("code", "", formatCode(code)), node("p", "", "나중에 이 답변을 수정할 때 사용해요. 안전한 곳에 기록해 두세요."));
+  const home = button("처음 화면으로", "primary form-button", () => renderHome());
+  card.append(mark, title, node("p", "", joinStudent(record.student)), codeBox, home);
+  showView(card);
+}
+
+function sortedRows(rows) {
+  return rows.slice().sort((a, b) => (a.student.grade - b.student.grade)
+    || (a.student.classroom - b.student.classroom) || (a.student.number - b.student.number));
+}
+
+function makeCsv(rows) {
+  // Excel에서 수식처럼 해석될 수 있는 사용자 입력은 텍스트로 이스케이프합니다.
+  function escapeCell(value) {
+    let text = String(value ?? "");
+    if (/^[\s\u200B-\u200D\uFEFF]*[=+\-@＝＋－＠]/u.test(text) || /^[\t\r\n]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+  const lines = [CSV_COLUMNS.map(([label]) => label)];
+  for (const row of sortedRows(rows)) {
+    lines.push(CSV_COLUMNS.map(([, key], index) => {
+      if (index === 0) return row.submittedAt;
+      if (index < 5) return row.student[key];
+      if (key === "application" && row.answers.applicationThought) {
+        return [row.answers.application, "생각: " + row.answers.applicationThought].filter(Boolean).join("\n");
+      }
+      return row.answers[key] || "";
+    }));
+  }
+  return "\uFEFF" + lines.map(line => line.map(escapeCell).join(",")).join("\r\n") + "\r\n";
+}
+
+function downloadCsv(rows) {
+  const objectURL = URL.createObjectURL(new Blob([makeCsv(rows)], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = objectURL;
+  link.download = "과학수업성찰_" + seoulTimestamp().slice(0, 10) + ".csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(objectURL), 2000);
+}
+
+function renderTeacherLogin(message = "", focus = true) {
+  adminFilter.grade = "";
+  adminFilter.classroom = "";
+  showView($("#teacher-template").content.cloneNode(true), focus);
+  const form = $("#login-form");
+  const errorArea = $(".error", form);
+  $("#teacher-demo-note").hidden = !DEMO_MODE;
+  if (message) showError(errorArea, serviceError(message));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    whileBusy($('button[type="submit"]', form), errorArea, async () => {
+      const session = await api("adminLogin", { password: $("#admin-password").value });
+      const rows = await api("adminList", { token: session.token });
+      adminToken = session.token;
+      adminRows = sortedRows(rows);
+      form.reset();
+      renderAdmin();
+    });
+  });
+}
+
+function confirmAction(title, message, label) {
+  const dialog = $("#confirm-dialog");
+  $("#confirm-title").textContent = title;
+  $("#confirm-message").textContent = message;
+  $("#confirm-action").textContent = label;
+  dialog.returnValue = "";
+  return new Promise(resolve => {
+    dialog.addEventListener("close", () => resolve(dialog.returnValue === "confirm"), { once: true });
+    dialog.showModal();
+  });
+}
+
+function adminFilterRow(label, options, selected, onSelect) {
+  const row = node("div", "admin-filter-row");
+  const choices = node("div", "group-list");
+  choices.setAttribute("role", "group");
+  choices.setAttribute("aria-label", label + " 선택");
+  for (const [value, name, count] of options) {
+    const chip = button(name, "small outline", () => {
+      if (!busy && value !== selected) onSelect(value);
+    });
+    chip.append(node("span", "filter-count", count + "명"));
+    chip.setAttribute("aria-pressed", String(selected === value));
+    choices.append(chip);
+  }
+  row.append(node("span", "filter-label", label), choices);
+  return row;
+}
+
+function classroomTable(grade, classroom, records, errorArea) {
+  const className = grade + "학년 " + classroom + "반";
+  const section = node("section", "classroom-table");
+  const title = node("div", "classroom-heading");
+  title.append(node("h3", "", className), node("span", "badge blue", records.length + "명"));
+  const list = node("div", "table-wrap");
+  const table = node("table");
+  table.innerHTML = '<caption class="sr-only"></caption><thead><tr><th scope="col">번호</th><th scope="col">이름</th><th scope="col">제출일시</th><th scope="col">답변</th></tr></thead><tbody></tbody>';
+  $("caption", table).textContent = className + " 제출한 학생 목록";
+  const tbody = $("tbody", table);
+  for (const record of records) {
+    const row = node("tr");
+    row.append(node("td", "", String(record.student.number)), node("td", "", record.student.name),
+      node("td", "", record.submittedAt));
+    const cell = node("td");
+    const detail = button("열람", "small outline", () => whileBusy(detail, errorArea, async () => {
+      const key = studentKey(record.student);
+      renderDetail(await api("adminDetail", { token: adminToken, key }), key);
+    }));
+    detail.setAttribute("aria-label", className + " " + record.student.number + "번 " + record.student.name + " 답변 열람");
+    cell.append(detail);
+    row.append(cell);
+    tbody.append(row);
+  }
+  list.append(table);
+  section.append(title, list);
+  return section;
+}
+
+function renderAdmin(focusFilter = "") {
+  const page = node("div", "admin card");
+  const errorArea = node("p", "error");
+  errorArea.setAttribute("role", "alert");
+  errorArea.hidden = true;
+  const classesByGrade = new Map();
+  const gradeCounts = new Map();
+  let totalClasses = 0;
+  for (const record of adminRows) {
+    const { grade, classroom } = record.student;
+    if (!classesByGrade.has(grade)) classesByGrade.set(grade, new Map());
+    const classes = classesByGrade.get(grade);
+    if (!classes.has(classroom)) {
+      totalClasses += 1;
+      classes.set(classroom, []);
+    }
+    classes.get(classroom).push(record);
+    gradeCounts.set(grade, (gradeCounts.get(grade) || 0) + 1);
+  }
+  const pickedClasses = classesByGrade.get(adminFilter.grade) || new Map();
+  if (!pickedClasses.has(adminFilter.classroom)) adminFilter.classroom = "";
+  const controls = node("div", "q-actions");
+  const right = node("div");
+  const refresh = button("목록 새로고침", "small outline", () => whileBusy(refresh, errorArea, async () => {
+    adminRows = sortedRows(await api("adminList", { token: adminToken }));
+    renderAdmin();
+  }));
+  const csv = button("CSV 전체 다운로드 ↓", "primary", () => whileBusy(csv, errorArea, async () => {
+    downloadCsv(await api("adminExport", { token: adminToken }));
+  }));
+  right.append(refresh, csv);
+  const logout = button("로그아웃", "small quiet", () => {
+    if (busy) return;
+    adminToken = "";
+    adminRows = [];
+    demoToken = "";
+    renderTeacherLogin();
+  });
+  controls.append(right, logout);
+  const stats = node("div", "stats");
+  for (const [label, value] of [["전체 제출 학생", adminRows.length + "명"], ["응답이 있는 학급", totalClasses + "개"]]) {
+    const stat = node("div", "stat", label);
+    stat.append(node("b", "", value));
+    stats.append(stat);
+  }
+  const filterPanel = node("div", "admin-filters");
+  const gradeOptions = ["1", "2", "3"].map(grade => [grade, grade + "학년", gradeCounts.get(grade) || 0]);
+  const gradeRow = adminFilterRow("학년", [["", "전체 학년", adminRows.length], ...gradeOptions], adminFilter.grade, grade => {
+    adminFilter.grade = grade;
+    adminFilter.classroom = "";
+    renderAdmin("grade");
+  });
+  filterPanel.append(gradeRow);
+  let classRow;
+  if (adminFilter.grade && pickedClasses.size) {
+    const options = Array.from(pickedClasses, ([classroom, records]) => [classroom, classroom + "반", records.length]);
+    classRow = adminFilterRow("반", [["", "전체 반", gradeCounts.get(adminFilter.grade)], ...options], adminFilter.classroom, classroom => {
+      adminFilter.classroom = classroom;
+      renderAdmin("class");
+    });
+    filterPanel.append(classRow);
+  }
+
+  const list = node("div", "classroom-list");
+  let visibleCount = 0;
+  for (const [grade, classes] of classesByGrade) {
+    if (adminFilter.grade && adminFilter.grade !== grade) continue;
+    for (const [classroom, records] of classes) {
+      if (adminFilter.classroom && adminFilter.classroom !== classroom) continue;
+      visibleCount += records.length;
+      list.append(classroomTable(grade, classroom, records, errorArea));
+    }
+  }
+  const scope = [adminFilter.grade && adminFilter.grade + "학년", adminFilter.classroom && adminFilter.classroom + "반"]
+    .filter(Boolean).join(" ") || "전체";
+  const listTitle = node("div", "admin-list-heading");
+  listTitle.append(node("h2", "", scope + " 제출 목록"), node("span", "badge", visibleCount + "명"));
+  if (!visibleCount) list.append(node("p", "admin-empty", "아직 제출된 답변이 없어요."));
+  const reset = button("전체 데이터 초기화", "small danger reset-area", async () => {
+    if (busy) return;
+    const confirmed = await confirmAction("제출 데이터를 모두 삭제할까요?", "현재 저장된 모든 학생 응답이 삭제됩니다. 삭제한 응답은 관리자 화면에서 복구할 수 없습니다.", "전체 삭제");
+    if (confirmed) await whileBusy(reset, errorArea, async () => {
+      await api("adminReset", { token: adminToken, confirm: "CLEAR_ALL" });
+      adminRows = [];
+      adminFilter.grade = "";
+      adminFilter.classroom = "";
+      renderAdmin();
+      app.append(node("p", "status", "제출 데이터를 모두 삭제했습니다."));
+    });
+  });
+  page.append(heading("교사용 관리자", DEMO_MODE ? "체험 모드 · 이 브라우저의 제출 데이터" : "공용 Google Sheets의 제출 데이터 · 한국 표준시"));
+  page.append(controls, errorArea, stats, node("h2", "", "학년·반별 제출 현황"), filterPanel, listTitle, list, reset);
+  showView(page, !focusFilter);
+  if (focusFilter) $('[aria-pressed="true"]', focusFilter === "class" ? classRow : gradeRow)?.focus({ preventScroll: true });
+}
+
+function renderDetail(record, key) {
+  $("#detail-title").textContent = record.student.name + " 학생 답변";
+  const body = $("#detail-body");
+  const status = node("p", "status");
+  status.setAttribute("role", "status");
+  const errorArea = node("p", "error");
+  errorArea.setAttribute("role", "alert");
+  errorArea.hidden = true;
+  const reissue = button("수정 코드 재발급", "small outline", async () => {
+    if (busy) return;
+    const confirmed = await confirmAction("수정 코드를 재발급할까요?", "이전 수정 코드는 사용할 수 없게 됩니다. 새 코드를 해당 학생에게 알려 주세요.", "재발급");
+    if (confirmed) await whileBusy(reissue, errorArea, async () => {
+      const { code } = await api("adminRotate", { token: adminToken, key });
+      status.textContent = "새 수정 코드  " + formatCode(code);
+    });
+  });
+  const actions = node("div", "row-actions");
+  actions.append(reissue);
+  body.replaceChildren(node("p", "", joinStudent(record.student)), node("p", "", "제출일시  " + record.submittedAt), actions, errorArea, status, answerCards(record.answers, false));
+  detailDialog.showModal();
+}
+
+for (const close of document.querySelectorAll("[data-close]")) {
+  close.addEventListener("click", () => { if (!busy) close.closest("dialog").close(); });
+}
+for (const dialog of [resumeDialog, detailDialog]) {
+  dialog.addEventListener("cancel", event => { if (busy) event.preventDefault(); });
+}
+resumeDialog.addEventListener("close", () => $("#resume-form").reset());
+detailDialog.addEventListener("close", () => $("#detail-body").replaceChildren());
+
+const navigationUrl = new URL(pageUrl);
+const navigationLink = $(isTeacherView ? "#student-link" : "#teacher-link");
+if (isTeacherView) navigationUrl.searchParams.delete("view");
+else navigationUrl.searchParams.set("view", "teacher");
+navigationLink.href = navigationUrl.href;
+navigationLink.hidden = false;
+$("#teacher-link").hidden = isTeacherView;
+
+if (DEMO_MODE && location.protocol !== "file:") $("#source-link").hidden = false;
+if (isTeacherView) {
+  document.title = "교사용 관리자 · 과학 수업 돌아보기";
+  renderTeacherLogin("", false);
+} else if (draft.step >= 0) goTo(draft.step);
+else renderHome(false);
+
+</script>
+</body>
+</html>
